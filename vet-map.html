@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Google Tag Manager（部署前請將 GTM-XXXXXXX 替換為你的 GTM 容器 ID） -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-XXXXXXX');
+  </script>
+  <!-- End Google Tag Manager -->
+
+  <title>實時香港獸醫診所地圖｜Exotic Ragdoll HK 異國布偶島 — 即時查閱營業中及 24 小時獸醫</title>
+  <meta name="description" content="整合漁護署 2025 年 8 月 20 日修訂名單全港 185 間獸醫診所，依香港實時時間即時顯示營業中（綠點）及休息中（紅點），支援香港島、九龍、新界篩選及 OpenStreetMap 地圖範圍同步。">
+  <link rel="canonical" href="https://exoticragdollhk.com/vet-map.html">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_HK">
+  <meta property="og:site_name" content="Exotic Ragdoll HK 異國布偶島">
+  <meta property="og:title" content="實時香港獸醫診所地圖｜即時查看營業中獸醫診所">
+  <meta property="og:description" content="全港 185 間註冊獸醫診所實時營業狀態地圖，按香港島、九龍、新界篩選，縮放地圖即時同步結果。">
+  <meta property="og:url" content="https://exoticragdollhk.com/vet-map.html">
+  <meta property="og:image" content="https://exoticragdollhk.com/images/og-banner.jpg">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="實時香港獸醫診所地圖｜Exotic Ragdoll HK 異國布偶島">
+  <meta name="twitter:description" content="即時查看全港營業中及 24 小時獸醫診所位置、電話與官方營業時間。">
+  <meta name="twitter:image" content="https://exoticragdollhk.com/images/og-banner.jpg">
+
+  <!-- Fonts, Leaflet (OpenStreetMap) & Site CSS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "香港實時獸醫診所地圖｜Exotic Ragdoll HK 異國布偶島",
+    "url": "https://exoticragdollhk.com/vet-map.html",
+    "applicationCategory": "HealthApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "zh-HK",
+    "description": "根據香港實時時間顯示全港 185 間漁護署名單獸醫診所的營業狀態（營業中／休息中）並同步 OpenStreetMap 地圖範圍。"
+  }
+  </script>
+</head>
+<body>
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-XXXXXXX" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">🐾</span>
+        <span class="brand-text">
+          <span class="brand-zh">異國布偶島</span>
+          <span class="brand-en">Exotic Ragdoll HK</span>
+        </span>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="開啟導航選單" aria-expanded="false">☰</button>
+      <nav class="site-nav" aria-label="主導航">
+        <a href="index.html">首頁</a>
+        <a href="about.html">自我介紹</a>
+        <a href="wiki.html">毛孩小百科</a>
+        <a href="vet-map.html" class="nav-cta active">實時獸醫診所地圖</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="vet-page-top">
+      <div class="container">
+        <h1>實時香港獸醫診所地圖</h1>
+        <p class="vet-subtitle">
+          根據香港即時時間自動判斷營業狀態，所有<strong>營業中（綠點）</strong>診所均排於<strong>休息中（紅點）</strong>之上；縮放或移動右側地圖時，左側列表會即時同步地圖顯示範圍。
+        </p>
+
+        <div class="vet-controls">
+          <div class="control-group">
+            <label for="regionFilter">篩選地區：</label>
+            <select id="regionFilter" class="vet-select" aria-label="篩選地區">
+              <option value="全部">全部</option>
+              <option value="香港島">香港島</option>
+              <option value="九龍">九龍</option>
+              <option value="新界">新界</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label for="clinicSearch">搜尋診所：</label>
+            <input id="clinicSearch" class="vet-search" type="search" placeholder="輸入診所名稱、街道或分區…" aria-label="搜尋獸醫診所">
+          </div>
+
+          <div class="live-clock-bar">
+            <span id="hkClock">香港實時時間：載入中…</span>
+            <span class="stat-pill open"><span class="dot dot-open"></span><span id="openCount">營業中 0 間</span></span>
+            <span class="stat-pill closed"><span class="dot dot-closed"></span><span id="closedCount">休息中 0 間</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 左側列表 + 右側 OpenStreetMap 地圖 -->
+    <section class="vet-workspace" aria-label="獸醫診所列表與地圖">
+      <aside class="vet-list-panel">
+        <div class="vet-list-header">
+          <span id="viewportSummary">載入診所資料中…</span>
+          <span>綠點：營業中｜紅點：休息中</span>
+        </div>
+        <div id="clinicList" class="vet-list-scroll" aria-live="polite"></div>
+      </aside>
+
+      <div class="vet-map-panel">
+        <div id="vetMap" role="region" aria-label="香港獸醫診所 OpenStreetMap 地圖"></div>
+      </div>
+    </section>
+
+    <!-- 漁護署名單與營業時間免責聲明 -->
+    <div class="container">
+      <div class="disclaimer-box" role="note">
+        <strong>重要聲明：</strong>
+        本獸醫診所名單摘自漁農自然護理署（漁護署）於 <strong>2025 年 8 月 20 日</strong>修訂之名單，診所的營業時間、地址及營運狀況（包括公眾假期或突發改動）可能會隨時變動。建議寵物主人求診前先致電寵物診所查詢及預約。
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>Exotic Ragdoll HK 異國布偶島</h4>
+          <p>記錄毛孩短暫而珍貴的日常，陪伴牠們走過年老及安寧照護（Palliative Care）階段，為每個毛孩家庭留下溫暖回憶與實用資源。</p>
+        </div>
+        <div>
+          <h4>網站導覽</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">首頁</a></li>
+            <li><a href="about.html">自我介紹</a></li>
+            <li><a href="wiki.html">毛孩小百科</a></li>
+            <li><a href="vet-map.html">實時獸醫診所地圖</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>追蹤與聯絡</h4>
+          <ul class="footer-links">
+            <li><a href="https://www.instagram.com/exotic_ragdoll_hk/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+            <li><a href="https://www.facebook.com/exoticragdollhk/?locale=zh_HK" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+            <li><a href="https://www.threads.com/@exotic_ragdoll_hk" target="_blank" rel="noopener noreferrer">Threads</a></li>
+            <li><a href="https://wa.me/85200000000" target="_blank" rel="noopener noreferrer" data-track="whatsapp_click" data-location="footer">WhatsApp 查詢</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Exotic Ragdoll HK 異國布偶島. All rights reserved.</span>
+        <span>地圖圖資由 OpenStreetMap 提供</span>
+      </div>
+    </div>
+  </footer>
+
+  <a class="floating-whatsapp" href="https://wa.me/85200000000" target="_blank" rel="noopener noreferrer" data-track="whatsapp_click" data-location="floating_button" aria-label="透過 WhatsApp 聯絡異國布偶島">
+    💬 WhatsApp
+  </a>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/vet-data.js" defer></script>
+  <script src="js/vet-map.js" defer></script>
+</body>
+</html>
